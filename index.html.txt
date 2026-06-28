@@ -1,0 +1,216 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+    <title>Aggressive Workshop</title>
+    <!-- Подключаем шрифты -->
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;700;900&display=swap" rel="stylesheet">
+    <!-- Подключаем библиотеку анимаций -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/animate.css/4.1.1/animate.min.css"/>
+    
+    <style>
+        :root {
+            --bg-color: #0a0a0a;
+            --card-bg: #161616;
+            --accent-color: #ff0000; /* Агрессивный красный */
+            --text-main: #ffffff;
+            --text-secondary: #a0a0a0;
+        }
+
+        * {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+            -webkit-tap-highlight-color: transparent;
+        }
+
+        body {
+            font-family: 'Inter', sans-serif;
+            background-color: var(--bg-color);
+            color: var(--text-main);
+            overflow-x: hidden;
+            line-height: 1.5;
+        }
+
+        /* Header */
+        header {
+            padding: 40px 20px 20px;
+            text-align: center;
+        }
+
+        .logo {
+            font-size: 28px;
+            font-weight: 900;
+            text-transform: uppercase;
+            letter-spacing: -1px;
+            margin-bottom: 8px;
+        }
+
+        .logo span {
+            color: var(--accent-color);
+        }
+
+        .subtitle {
+            color: var(--text-secondary);
+            font-size: 14px;
+        }
+
+        /* Контейнер для контента */
+        .container {
+            padding: 0 20px 100px;
+        }
+
+        /* Карточки услуг */
+        .section-title {
+            font-size: 18px;
+            margin: 30px 0 15px;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+            border-left: 3px solid var(--accent-color);
+            padding-left: 10px;
+        }
+
+        .service-card {
+            background: var(--card-bg);
+            border-radius: 16px;
+            padding: 20px;
+            margin-bottom: 15px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            transition: transform 0.2s ease;
+            border: 1px solid #222;
+        }
+
+        .service-card:active {
+            transform: scale(0.97);
+            border-color: var(--accent-color);
+        }
+
+        .service-info h3 {
+            font-size: 16px;
+            margin-bottom: 4px;
+        }
+
+        .service-info p {
+            font-size: 13px;
+            color: var(--text-secondary);
+        }
+
+        .price {
+            font-weight: 700;
+            color: var(--accent-color);
+            font-size: 16px;
+        }
+
+        /* Кнопка действия */
+        .cta-button {
+            display: block;
+            width: 100%;
+            background: var(--accent-color);
+            color: white;
+            text-align: center;
+            padding: 18px;
+            border-radius: 14px;
+            text-decoration: none;
+            font-weight: 700;
+            font-size: 16px;
+            margin-top: 30px;
+            box-shadow: 0 10px 20px rgba(255, 0, 0, 0.2);
+        }
+
+        /* Футер / Инфо */
+        .footer {
+            text-align: center;
+            padding: 20px;
+font-size: 12px;
+            color: #444;
+        }
+
+        /* Анимация появления */
+        .reveal {
+            opacity: 0;
+            transform: translateY(20px);
+            transition: all 0.6s ease-out;
+        }
+
+        .reveal.active {
+            opacity: 1;
+            transform: translateY(0);
+        }
+    </style>
+</head>
+<body>
+
+    <header class="animate__animated animate__fadeInDown">
+        <div class="logo">AGGRESSIVE<span>.</span></div>
+        <div class="subtitle">PREMIUM CUSTOM SERVICES</div>
+    </header>
+
+    <div class="container">
+        
+        <h2 class="section-title animate__animated animate__fadeInLeft">Услуги</h2>
+
+        <div class="service-card reveal">
+            <div class="service-info">
+                <h3>Базовая настройка</h3>
+                <p>Быстрый старт и оптимизация</p>
+            </div>
+            <div class="price">2 500 ₽</div>
+        </div>
+
+        <div class="service-card reveal">
+            <div class="service-info">
+                <h3>Pro Pack</h3>
+                <p>Полный комплект под ключ</p>
+            </div>
+            <div class="price">7 000 ₽</div>
+        </div>
+
+        <div class="service-card reveal">
+            <div class="service-info">
+                <h3>Extreme Edition</h3>
+                <p>Максимальный уровень кастома</p>
+            </div>
+            <div class="price"> 500 ₽</div>
+        </div>
+
+        <a href="https://t.me/AggressiveOwner" class="cta-button animate__animated animate__pulse animate__infinite">
+            ЗАКАЗАТЬ СЕЙЧАС
+        </a>
+
+    </div>
+
+    <div class="footer">
+        © 2024 Aggressive Workshop. All rights reserved.
+    </div>
+
+    <script>
+        // Скрипт для появления элементов при скролле
+        function reveal() {
+            var reveals = document.querySelectorAll(".reveal");
+            for (var i = 0; i < reveals.length; i++) {
+                var windowHeight = window.innerHeight;
+                var elementTop = reveals[i].getBoundingClientRect().top;
+                var elementVisible = 150;
+                if (elementTop < windowHeight - elementVisible) {
+                    reveals[i].classList.add("active");
+                }
+            }
+        }
+
+        window.addEventListener("scroll", reveal);
+
+        // Запуск функции при загрузке, чтобы показать те, что уже в поле зрения
+        window.onload = reveal;
+
+        // Интеграция с Telegram WebApp API (если будет использоваться внутри TG)
+        if (window.Telegram && window.Telegram.WebApp) {
+            const tg = window.Telegram.WebApp;
+            tg.expand(); // Развернуть на весь экран
+            tg.ready();
+        }
+    </script>
+</body>
+</html>
